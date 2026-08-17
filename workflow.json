@@ -1,0 +1,459 @@
+{
+  "workflow_metadata": {
+    "workflow_id": "WF-2026-LOADTEST-000184",
+    "workflow_name": "Enterprise Manufacturing Order Fulfillment",
+    "created_utc": "2026-05-15T13:15:44Z",
+    "environment": "QA",
+    "version": "4.8.12",
+    "source_system": "ERP-MES-WMS-CRM",
+    "tenant_id": "STSYS-QA-001",
+    "region": "us-central",
+    "tags": [
+      "benchmark",
+      "multi-table-join",
+      "analytics",
+      "workflow-engine",
+      "stress-test",
+      "large-schema"
+    ]
+  },
+
+  "customers": [
+    {
+      "customer_id": 1001,
+      "customer_code": "CUST-CHI-001",
+      "company_name": "Midwest Aerospace Components",
+      "industry": "Aerospace",
+      "tier": "Enterprise",
+      "credit_limit": 2500000,
+      "currency": "USD",
+      "active": true,
+      "addresses": [
+        {
+          "address_type": "Billing",
+          "line1": "1200 Industrial Ave",
+          "city": "Chicago",
+          "state": "IL",
+          "postal_code": "60609",
+          "country": "USA"
+        },
+        {
+          "address_type": "Shipping",
+          "line1": "4500 Logistics Parkway",
+          "city": "Joliet",
+          "state": "IL",
+          "postal_code": "60431",
+          "country": "USA"
+        }
+      ],
+      "contacts": [
+        {
+          "contact_id": 50001,
+          "name": "Sarah Jenkins",
+          "department": "Procurement",
+          "email": "sarah.jenkins@midwestaero.example",
+          "phone": "+1-312-555-0181"
+        }
+      ]
+    },
+    {
+      "customer_id": 1002,
+      "customer_code": "CUST-TX-002",
+      "company_name": "Texas Fluid Systems",
+      "industry": "Industrial Manufacturing",
+      "tier": "Strategic",
+      "credit_limit": 1750000,
+      "currency": "USD",
+      "active": true,
+      "addresses": [
+        {
+          "address_type": "Billing",
+          "line1": "990 Energy Corridor Blvd",
+          "city": "Houston",
+          "state": "TX",
+          "postal_code": "77079",
+          "country": "USA"
+        }
+      ],
+      "contacts": [
+        {
+          "contact_id": 50002,
+          "name": "Michael Ramirez",
+          "department": "Operations",
+          "email": "mramirez@texfluid.example",
+          "phone": "+1-713-555-2214"
+        }
+      ]
+    }
+  ],
+
+  "vendors": [
+    {
+      "vendor_id": 2001,
+      "vendor_code": "VND-STEEL-001",
+      "vendor_name": "Global Steel Supply",
+      "category": "Raw Material",
+      "country": "USA",
+      "lead_time_days": 14,
+      "payment_terms": "Net 30",
+      "approved": true
+    },
+    {
+      "vendor_id": 2002,
+      "vendor_code": "VND-ELEC-002",
+      "vendor_name": "Precision Electronics",
+      "category": "Electronic Components",
+      "country": "Germany",
+      "lead_time_days": 28,
+      "payment_terms": "Net 45",
+      "approved": true
+    }
+  ],
+
+  "warehouses": [
+    {
+      "warehouse_id": 3001,
+      "warehouse_code": "WH-CHI-01",
+      "name": "Chicago Central Distribution",
+      "timezone": "America/Chicago",
+      "capacity_units": 500000,
+      "temperature_controlled": true
+    },
+    {
+      "warehouse_id": 3002,
+      "warehouse_code": "WH-TX-02",
+      "name": "Houston Bulk Storage",
+      "timezone": "America/Chicago",
+      "capacity_units": 800000,
+      "temperature_controlled": false
+    }
+  ],
+
+  "inventory_items": [
+    {
+      "item_id": 4001,
+      "sku": "RAW-STEEL-1045",
+      "description": "1045 Carbon Steel Rod",
+      "item_type": "RawMaterial",
+      "uom": "FT",
+      "standard_cost": 18.44,
+      "weight_lbs": 12.5,
+      "preferred_vendor_id": 2001,
+      "reorder_point": 500,
+      "safety_stock": 250,
+      "commodity_code": "7214.99",
+      "lot_tracked": true,
+      "serial_tracked": false
+    },
+    {
+      "item_id": 4002,
+      "sku": "COMP-SENSOR-X7",
+      "description": "Pressure Sensor X7",
+      "item_type": "Component",
+      "uom": "EA",
+      "standard_cost": 142.88,
+      "weight_lbs": 1.1,
+      "preferred_vendor_id": 2002,
+      "reorder_point": 120,
+      "safety_stock": 40,
+      "commodity_code": "9026.20",
+      "lot_tracked": true,
+      "serial_tracked": true
+    },
+    {
+      "item_id": 4003,
+      "sku": "FG-HYDRO-9000",
+      "description": "Hydraulic Assembly 9000",
+      "item_type": "FinishedGood",
+      "uom": "EA",
+      "standard_cost": 1880.55,
+      "weight_lbs": 95.4,
+      "preferred_vendor_id": null,
+      "reorder_point": 15,
+      "safety_stock": 5,
+      "commodity_code": "8412.21",
+      "lot_tracked": true,
+      "serial_tracked": true
+    }
+  ],
+
+  "inventory_balances": [
+    {
+      "balance_id": 6001,
+      "warehouse_id": 3001,
+      "item_id": 4001,
+      "on_hand_qty": 14250,
+      "allocated_qty": 3400,
+      "available_qty": 10850,
+      "last_cycle_count_date": "2026-05-01"
+    },
+    {
+      "balance_id": 6002,
+      "warehouse_id": 3001,
+      "item_id": 4002,
+      "on_hand_qty": 800,
+      "allocated_qty": 125,
+      "available_qty": 675,
+      "last_cycle_count_date": "2026-05-10"
+    },
+    {
+      "balance_id": 6003,
+      "warehouse_id": 3002,
+      "item_id": 4003,
+      "on_hand_qty": 28,
+      "allocated_qty": 11,
+      "available_qty": 17,
+      "last_cycle_count_date": "2026-05-12"
+    }
+  ],
+
+  "purchase_orders": [
+    {
+      "po_id": 7001,
+      "po_number": "PO-2026-005881",
+      "vendor_id": 2001,
+      "warehouse_id": 3001,
+      "status": "Open",
+      "order_date": "2026-05-01",
+      "expected_receipt_date": "2026-05-18",
+      "buyer": "James Porter",
+      "currency": "USD",
+      "total_amount": 148550.00,
+      "lines": [
+        {
+          "po_line_id": 71001,
+          "item_id": 4001,
+          "ordered_qty": 8000,
+          "received_qty": 2500,
+          "unit_cost": 17.95,
+          "line_total": 143600
+        }
+      ]
+    }
+  ],
+
+  "sales_orders": [
+    {
+      "sales_order_id": 8001,
+      "sales_order_number": "SO-2026-009331",
+      "customer_id": 1001,
+      "warehouse_id": 3001,
+      "order_status": "Released",
+      "priority": "High",
+      "requested_ship_date": "2026-05-20",
+      "shipping_method": "LTL Freight",
+      "sales_rep": "Dana Wilson",
+      "currency": "USD",
+      "total_amount": 58215.72,
+      "lines": [
+        {
+          "sales_order_line_id": 81001,
+          "item_id": 4003,
+          "ordered_qty": 12,
+          "allocated_qty": 10,
+          "shipped_qty": 4,
+          "unit_price": 4851.31,
+          "discount_percent": 0,
+          "tax_percent": 8.25
+        }
+      ]
+    },
+    {
+      "sales_order_id": 8002,
+      "sales_order_number": "SO-2026-009332",
+      "customer_id": 1002,
+      "warehouse_id": 3002,
+      "order_status": "Picking",
+      "priority": "Medium",
+      "requested_ship_date": "2026-05-22",
+      "shipping_method": "Dedicated Carrier",
+      "sales_rep": "Ethan Blake",
+      "currency": "USD",
+      "total_amount": 125810.44,
+      "lines": [
+        {
+          "sales_order_line_id": 81002,
+          "item_id": 4003,
+          "ordered_qty": 24,
+          "allocated_qty": 18,
+          "shipped_qty": 0,
+          "unit_price": 5242.10,
+          "discount_percent": 2.5,
+          "tax_percent": 8.25
+        }
+      ]
+    }
+  ],
+
+  "production_orders": [
+    {
+      "production_order_id": 9001,
+      "production_order_number": "MO-2026-004112",
+      "item_id": 4003,
+      "warehouse_id": 3001,
+      "status": "InProcess",
+      "scheduled_start": "2026-05-14T06:00:00Z",
+      "scheduled_end": "2026-05-18T22:00:00Z",
+      "work_center": "ASSEMBLY-LINE-04",
+      "planner": "Rebecca Holt",
+      "routing_revision": "R7",
+      "bom_revision": "B12",
+      "quantity_planned": 40,
+      "quantity_completed": 18,
+      "scrap_qty": 1,
+      "operations": [
+        {
+          "operation_seq": 10,
+          "operation_name": "Material Prep",
+          "machine_id": "MC-PREP-12",
+          "labor_hours_est": 14.5,
+          "labor_hours_actual": 13.8,
+          "status": "Complete"
+        },
+        {
+          "operation_seq": 20,
+          "operation_name": "Hydraulic Assembly",
+          "machine_id": "MC-HYD-03",
+          "labor_hours_est": 28,
+          "labor_hours_actual": 31.2,
+          "status": "InProcess"
+        },
+        {
+          "operation_seq": 30,
+          "operation_name": "Pressure Validation",
+          "machine_id": "MC-QA-09",
+          "labor_hours_est": 8,
+          "labor_hours_actual": 0,
+          "status": "Pending"
+        }
+      ]
+    }
+  ],
+
+  "quality_inspections": [
+    {
+      "inspection_id": 10001,
+      "production_order_id": 9001,
+      "inspection_type": "InProcess",
+      "inspector": "Laura Kim",
+      "inspection_date": "2026-05-15T09:18:00Z",
+      "result": "Pass",
+      "defects_found": 2,
+      "defect_categories": [
+        "Minor Surface Scratch",
+        "Torque Variance"
+      ],
+      "measurements": [
+        {
+          "metric": "Pressure PSI",
+          "target": 3000,
+          "actual": 2988,
+          "tolerance": 25
+        },
+        {
+          "metric": "Flow Rate",
+          "target": 18.5,
+          "actual": 18.7,
+          "tolerance": 0.5
+        }
+      ]
+    }
+  ],
+
+  "shipping_manifests": [
+    {
+      "manifest_id": 11001,
+      "manifest_number": "SHIP-2026-001882",
+      "sales_order_id": 8001,
+      "warehouse_id": 3001,
+      "carrier": "FedEx Freight",
+      "tracking_number": "785551882110",
+      "ship_date": "2026-05-16",
+      "estimated_delivery": "2026-05-19",
+      "freight_cost": 1840.55,
+      "packages": [
+        {
+          "package_id": "PKG-1",
+          "weight_lbs": 288,
+          "length_in": 48,
+          "width_in": 40,
+          "height_in": 36
+        }
+      ]
+    }
+  ],
+
+  "workflow_execution_logs": [
+    {
+      "execution_id": "EXEC-500001",
+      "workflow_step": "Inventory Allocation",
+      "status": "Success",
+      "started_utc": "2026-05-15T10:00:00Z",
+      "completed_utc": "2026-05-15T10:00:12Z",
+      "duration_ms": 12884,
+      "system_node": "NODE-QA-03",
+      "cpu_percent": 84.1,
+      "memory_mb": 12288,
+      "records_processed": 48211,
+      "warnings": [
+        "Inventory balance nearing safety stock for item 4003"
+      ]
+    },
+    {
+      "execution_id": "EXEC-500002",
+      "workflow_step": "Production Scheduling",
+      "status": "Warning",
+      "started_utc": "2026-05-15T10:04:00Z",
+      "completed_utc": "2026-05-15T10:04:31Z",
+      "duration_ms": 31112,
+      "system_node": "NODE-QA-04",
+      "cpu_percent": 92.4,
+      "memory_mb": 16384,
+      "records_processed": 81550,
+      "warnings": [
+        "Machine MC-HYD-03 exceeded planned runtime by 11.4%"
+      ]
+    }
+  ],
+
+  "analytics_views": [
+    {
+      "view_name": "vw_order_fulfillment_performance",
+      "description": "Aggregates customer, sales, warehouse, production, and shipping metrics",
+      "join_complexity": 5,
+      "tables_joined": [
+        "customers",
+        "sales_orders",
+        "production_orders",
+        "inventory_balances",
+        "shipping_manifests"
+      ]
+    },
+    {
+      "view_name": "vw_vendor_material_traceability",
+      "description": "Links vendors, POs, inventory, production, and quality inspections",
+      "join_complexity": 6,
+      "tables_joined": [
+        "vendors",
+        "purchase_orders",
+        "inventory_items",
+        "production_orders",
+        "quality_inspections",
+        "workflow_execution_logs"
+      ]
+    }
+  ],
+
+  "benchmark_queries": [
+    {
+      "query_id": "QRY-5JOIN-001",
+      "description": "5-table join for fulfillment analysis",
+      "sql": "SELECT c.company_name, so.sales_order_number, po.production_order_number, ib.available_qty, sm.tracking_number FROM customers c JOIN sales_orders so ON c.customer_id = so.customer_id JOIN production_orders po ON so.warehouse_id = po.warehouse_id JOIN inventory_balances ib ON po.item_id = ib.item_id JOIN shipping_manifests sm ON so.sales_order_id = sm.sales_order_id WHERE so.order_status IN ('Released','Picking') AND ib.available_qty > 0;"
+    },
+    {
+      "query_id": "QRY-AGG-002",
+      "description": "Aggregate production and shipping KPIs",
+      "sql": "SELECT warehouse_id, COUNT(*) AS order_count, AVG(total_amount) AS avg_order_value, SUM(quantity_completed) AS total_completed, SUM(scrap_qty) AS total_scrap FROM production_orders po JOIN sales_orders so ON po.warehouse_id = so.warehouse_id GROUP BY warehouse_id;"
+    }
+  ]
+}
